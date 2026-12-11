@@ -13,10 +13,14 @@
 # drone_experiments/PPA_Static_OrigVsSmooth_Current.png.
 
 # (Re)load the shared core when it is new to this session or has changed on
-# disk, so edits to ViewPlanningCore.jl take effect without restarting Julia.
-if !@isdefined(VIEW_PLANNING_CORE_MTIME) || VIEW_PLANNING_CORE_MTIME != mtime(joinpath(@__DIR__, "ViewPlanningCore.jl"))
-    include(joinpath(@__DIR__, "ViewPlanningCore.jl"))
-    global VIEW_PLANNING_CORE_MTIME = mtime(joinpath(@__DIR__, "ViewPlanningCore.jl"))
+# disk, so edits to ViewPlanningCore.jl, ExperimentFigures.jl or SceneGeneration/ take effect without restarting Julia.
+let files = joinpath.(@__DIR__, ["SceneGeneration/CameraModel.jl", "SceneGeneration/SceneDrawing.jl", "ViewPlanningCore.jl",
+        "ExperimentFigures.jl"])
+    stamp = maximum(mtime, files)
+    if !@isdefined(VIEW_PLANNING_CORE_MTIME) || VIEW_PLANNING_CORE_MTIME != stamp
+        include(files[end])
+        global VIEW_PLANNING_CORE_MTIME = stamp
+    end
 end
 
 const STATIC_DRONE_POS = [4.0, 0.0, 2.0]

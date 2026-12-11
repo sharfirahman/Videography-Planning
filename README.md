@@ -55,7 +55,7 @@ src/CompositionAwareFilming/     Active research code
   Compositional_preferences.jl     Composition scores (rule of thirds, centre, close shot)
   Single_Actor_Experiments_Compositional_Preferences.jl   1 actor, 1 drone
   Multi_Actor_experiments_Compositional_Preferences.jl    2 actors, 1 drone
-  Single_Actor_experiments.jl, Multi_Actor_experiments.jl Earlier framing scenarios
+  Single_Actor_experiments.jl, Multi_Actor_experiments.jl Earlier framing scenariosjulia -i MPCRun.jl
   StaticPPA_*.jl, OriginalPPAvssmooth.jl, Compare_PPA_*.jl Original vs smooth PPA studies
   drone_experiments/               All generated figures and GIFs
 src/MPC_archive/                 Older MPC experiments

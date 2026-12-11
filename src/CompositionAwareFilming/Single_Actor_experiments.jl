@@ -190,12 +190,12 @@ end
 #     corners = fov_frustum_corners(depth)
 #     for c in corners
 #         plot!(p, [DRONE_POS[1], c[1]], [DRONE_POS[2], c[2]], [DRONE_POS[3], c[3]],
-#               color=:gray, linestyle=:dash, linewidth=1, alpha=0.6, label="")
+#               color=:gray, linewidth=1, alpha=0.6, label="")
 #     end
 #     xs_f = [c[1] for c in corners]; push!(xs_f, xs_f[1])
 #     ys_f = [c[2] for c in corners]; push!(ys_f, ys_f[1])
 #     zs_f = [c[3] for c in corners]; push!(zs_f, zs_f[1])
-#     plot!(p, xs_f, ys_f, zs_f, color=:gray, linestyle=:dash, linewidth=1, alpha=0.6, label="")
+#     plot!(p, xs_f, ys_f, zs_f, color=:gray, linewidth=1, alpha=0.6, label="")
 # end
 
 function build_world_view(mesh::TriMeshStruct, actor_x::Float64, actor_y::Float64, actor_z::Float64, heading::Float64)
@@ -208,9 +208,6 @@ function build_world_view(mesh::TriMeshStruct, actor_x::Float64, actor_y::Float6
     draw_actor_3d!(p_world, mesh, actor_x, actor_y, actor_z, heading)
     draw_quadcopter3d!(p_world, DRONE_VEC)
     #draw_fov_frustum!(p_world)
-    mesh_center_z = actor_z + mesh.height / 2
-    plot!(p_world, [DRONE_POS[1], actor_x], [DRONE_POS[2], actor_y], [DRONE_POS[3], mesh_center_z],
-        linestyle=:dash, color=:gray, linewidth=1, alpha=0.6, label="")
     return p_world
 end
 

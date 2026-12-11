@@ -316,9 +316,6 @@ function animate_drone_and_actor(
         draw_colored_actor!(p_world, actor, world_verts)
         draw_quadcopter!(p_world, drone, 0.3, 0.15)
 
-        plot!(p_world,
-              [drone[1], actor.x], [drone[2], actor.y], [drone[3], actor.z],
-              linestyle=:dash, color=:gray, linewidth=1, alpha=0.4, label="LoS")
 
         scatter!(p_world, [actor_xs[1]], [actor_ys[1]], [actor_zs[1]],
                  markersize=6, color=:lightblue, marker=:square, label="Actor Start")
@@ -423,10 +420,6 @@ function animate_multi_actor(
             draw_colored_actor!(p_world, actor, world_verts)
         end
 
-        # Line of sight
-        plot!(p_world,
-              [drone[1], primary_actor.x], [drone[2], primary_actor.y], [drone[3], primary_actor.z],
-              linestyle=:dash, color=:gray, linewidth=1, alpha=0.4, label="LoS")
 
         scatter!(p_world, [drone_xs[1]], [drone_ys[1]], [drone_zs[1]],
                  markersize=6, color=:pink, marker=:square, label="Drone Start")

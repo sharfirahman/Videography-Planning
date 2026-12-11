@@ -1,8 +1,9 @@
 # Single_Actor_Experiments_Compositional_Preferences.jl
 # Rule-of-thirds framing experiments for one actor and one drone (16:9 camera).
-# The camera model, view reward, constraints, drone pose search and figures are
-# shared with the multi-actor experiments in ViewPlanningCore.jl; this file only
-# defines the actor setup and the placement rule.
+# The camera model (SceneGeneration/CameraModel.jl), view reward, constraints
+# and drone pose search (ViewPlanningCore.jl) and figures (ExperimentFigures.jl)
+# are shared with the multi-actor experiments; this file only defines the actor
+# setup and the placement rule.
 #
 # One experiment per rule-of-thirds power point: the actor is fixed and faces
 # the drone, and the drone pose maximizes the view reward PPA_1 with the
@@ -11,10 +12,14 @@
 # Gaussian alone pulls the actor toward the point.
 
 # (Re)load the shared core when it is new to this session or has changed on
-# disk, so edits to ViewPlanningCore.jl take effect without restarting Julia.
-if !@isdefined(VIEW_PLANNING_CORE_MTIME) || VIEW_PLANNING_CORE_MTIME != mtime(joinpath(@__DIR__, "ViewPlanningCore.jl"))
-    include(joinpath(@__DIR__, "ViewPlanningCore.jl"))
-    global VIEW_PLANNING_CORE_MTIME = mtime(joinpath(@__DIR__, "ViewPlanningCore.jl"))
+# disk, so edits to ViewPlanningCore.jl, ExperimentFigures.jl or SceneGeneration/ take effect without restarting Julia.
+let files = joinpath.(@__DIR__, ["SceneGeneration/CameraModel.jl", "SceneGeneration/SceneDrawing.jl", "ViewPlanningCore.jl",
+        "ExperimentFigures.jl"])
+    stamp = maximum(mtime, files)
+    if !@isdefined(VIEW_PLANNING_CORE_MTIME) || VIEW_PLANNING_CORE_MTIME != stamp
+        include(files[end])
+        global VIEW_PLANNING_CORE_MTIME = stamp
+    end
 end
 
 # Actor setup (same fields as the multi-actor setups).

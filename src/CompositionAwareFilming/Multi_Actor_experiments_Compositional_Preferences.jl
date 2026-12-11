@@ -1,8 +1,9 @@
 # Multi_Actor_experiments_Compositional_Preferences.jl
 # Rule-of-thirds framing experiments for two actors and one drone (16:9
-# camera). The camera model, view reward, constraints, drone pose search and
-# figures are shared with the single-actor experiments in ViewPlanningCore.jl;
-# this file only defines the actor setups and the placement rules.
+# camera). The camera model (SceneGeneration/CameraModel.jl), view reward,
+# constraints and drone pose search (ViewPlanningCore.jl) and figures
+# (ExperimentFigures.jl) are shared with the single-actor experiments; this
+# file only defines the actor setups and the placement rules.
 #
 # Actor 1 is the priority actor (σ_1 > σ_2, and actor 2 must not occlude actor
 # 1's spot). The drone pose maximizes PPA_1 + PPA_2 among poses that meet the
@@ -18,10 +19,14 @@
 #      near its nearest power point)
 
 # (Re)load the shared core when it is new to this session or has changed on
-# disk, so edits to ViewPlanningCore.jl take effect without restarting Julia.
-if !@isdefined(VIEW_PLANNING_CORE_MTIME) || VIEW_PLANNING_CORE_MTIME != mtime(joinpath(@__DIR__, "ViewPlanningCore.jl"))
-    include(joinpath(@__DIR__, "ViewPlanningCore.jl"))
-    global VIEW_PLANNING_CORE_MTIME = mtime(joinpath(@__DIR__, "ViewPlanningCore.jl"))
+# disk, so edits to ViewPlanningCore.jl, ExperimentFigures.jl or SceneGeneration/ take effect without restarting Julia.
+let files = joinpath.(@__DIR__, ["SceneGeneration/CameraModel.jl", "SceneGeneration/SceneDrawing.jl", "ViewPlanningCore.jl",
+        "ExperimentFigures.jl"])
+    stamp = maximum(mtime, files)
+    if !@isdefined(VIEW_PLANNING_CORE_MTIME) || VIEW_PLANNING_CORE_MTIME != stamp
+        include(files[end])
+        global VIEW_PLANNING_CORE_MTIME = stamp
+    end
 end
 
 # Actor setups. xy: the actors' ground positions; heading_offset: how far each
@@ -48,7 +53,8 @@ off_all_points(u::Float64, v::Float64) = nearest_point_error(u, v) >= OFF_POINT_
 # the camera films the actor's front.
 function drone_in_front(setup, pose, i::Int)
     a, h = setup.xy[i], pose.headings[i]
-    return cos(h) * (pose.drone_pos[1] - a[1]) + sin(h) * (pose.drone_pos[2] - a[2]) > 0
+    #return cos(h) * (pose.drone_pos[1] - a[1]) + sin(h) * (pose.drone_pos[2] - a[2]) > 0
+    return cos(h) * (pose.drone_pos[1] - a[1]) + sin(h) * (pose.drone_pos[2] - a[2])
 end
 
 # Score of one pose for an experiment of a setup. Experiment 5 uses the

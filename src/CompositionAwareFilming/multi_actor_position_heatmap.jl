@@ -189,10 +189,6 @@ anim = @animate for i in 1:length(fpv_points)
         draw_colored_actor!(p_world, actor, world_verts)
     end
     
-    # Line of sight
-    plot!(p_world,
-          [drone[1], primary_actor.x], [drone[2], primary_actor.y], [drone[3], primary_actor.z],
-          linestyle=:dash, color=:gray, linewidth=1, alpha=0.4, label="LoS")
 
     # --- FPV Panel ---
     p_fpv = plot(

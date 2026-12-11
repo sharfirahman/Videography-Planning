@@ -162,12 +162,12 @@ function draw_fov_frustum!(p, drone_pos::Vector{Float64}, drone_yaw::Float64; de
     corners = fov_frustum_corners(drone_pos, drone_yaw, depth; img=img)
     for c in corners
         plot!(p, [drone_pos[1], c[1]], [drone_pos[2], c[2]], [drone_pos[3], c[3]],
-              color=:gray, linestyle=:dash, linewidth=1, alpha=0.6, label="")
+              color=:gray, linewidth=1, alpha=0.6, label="")
     end
     xs_f = [c[1] for c in corners]; push!(xs_f, xs_f[1])
     ys_f = [c[2] for c in corners]; push!(ys_f, ys_f[1])
     zs_f = [c[3] for c in corners]; push!(zs_f, zs_f[1])
-    plot!(p, xs_f, ys_f, zs_f, color=:gray, linestyle=:dash, linewidth=1, alpha=0.6, label="")
+    plot!(p, xs_f, ys_f, zs_f, color=:gray, linewidth=1, alpha=0.6, label="")
 end
 
 function build_world_view(mesh::TriMeshStruct, actors::Vector{ActorPlacement},
@@ -180,9 +180,6 @@ function build_world_view(mesh::TriMeshStruct, actors::Vector{ActorPlacement},
     )
     for (i, a) in enumerate(actors)
         draw_actor_3d!(p_world, mesh, a.x, a.y, 0.0, a.heading; highlight=(i == focus_idx))
-        mesh_center_z = mesh.height/2
-        plot!(p_world, [drone_pos[1], a.x], [drone_pos[2], a.y], [drone_pos[3], mesh_center_z],
-              linestyle=:dash, color=:gray, linewidth=1, alpha=0.6, label="")
     end
     draw_quadcopter3d!(p_world, drone_pos, drone_yaw)
     draw_fov_frustum!(p_world, drone_pos, drone_yaw; img=img)
